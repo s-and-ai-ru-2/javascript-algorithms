@@ -32,4 +32,15 @@ describe('shortestCommonSupersequence', () => {
       ['A', 'B', 'C', 'B', 'D', 'A', 'B', 'A', 'C'],
     )).toEqual(['A', 'B', 'C', 'B', 'D', 'C', 'A', 'B', 'A', 'C']);
   });
+
+  it('should handle smallest valid and empty-sequence boundaries', () => {
+    // Source preconditions: shortestCommonSupersequence.js lines 4-6 (string[] inputs),
+    // lines 15-17 (empty LCS concatenation), lines 28-58 (LCS merge).
+    expect(shortestCommonSupersequence([], [])).toEqual([]);
+    expect(shortestCommonSupersequence(['A'], [])).toEqual(['A']);
+    expect(shortestCommonSupersequence([], ['B'])).toEqual(['B']);
+    expect(shortestCommonSupersequence(['A'], ['A'])).toEqual(['A']);
+    expect(shortestCommonSupersequence(['A'], ['B'])).toEqual(['A', 'B']);
+    expect(shortestCommonSupersequence(['A', 'B', 'C'], ['A', 'C'])).toEqual(['A', 'B', 'C']);
+  });
 });

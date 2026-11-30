@@ -1,0 +1,96 @@
+{
+  "task_id": "R51-T032",
+  "target": "src/algorithms/sets/shortest-common-supersequence/README.md + shortestCommonSupersequence.js",
+  "note": "Issue #17 referenced README.md and Python tests; this repository is JavaScript (Jest), so boundary docs were added to README.md and Jest boundary tests to shortestCommonSupersequence.test.js.",
+  "command": "npx jest src/algorithms/sets/shortest-common-supersequence --no-watchman --json",
+  "numPassedTests": 2,
+  "numFailedTests": 0,
+  "eslintPassed": true,
+  "toolVersions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  },
+  "cases": [
+    {
+      "input": [
+        [],
+        []
+      ],
+      "expected": [],
+      "source_line": "shortestCommonSupersequence.js#L15-L17"
+    },
+    {
+      "input": [
+        [
+          "A"
+        ],
+        []
+      ],
+      "expected": [
+        "A"
+      ],
+      "source_line": "shortestCommonSupersequence.js#L15-L17"
+    },
+    {
+      "input": [
+        [],
+        [
+          "B"
+        ]
+      ],
+      "expected": [
+        "B"
+      ],
+      "source_line": "shortestCommonSupersequence.js#L15-L17"
+    },
+    {
+      "input": [
+        [
+          "A"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "expected": [
+        "A"
+      ],
+      "source_line": "shortestCommonSupersequence.js#L28-L58"
+    },
+    {
+      "input": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "expected": [
+        "A",
+        "B"
+      ],
+      "source_line": "shortestCommonSupersequence.js#L15-L17"
+    },
+    {
+      "input": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "expected": [
+        "A",
+        "B",
+        "C"
+      ],
+      "source_line": "shortestCommonSupersequence.js#L28-L68"
+    }
+  ]
+}
