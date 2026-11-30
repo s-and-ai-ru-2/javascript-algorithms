@@ -56,4 +56,37 @@ describe('PolynomialHash', () => {
     // @TODO: Provide Unicode support.
     expect(polynomialHash.hash('\u{20000}')).toBe(92);
   });
+
+  // R51-T037: Executable worked example for charCodes (source line: charToNumber, ~L23)
+  // Precondition (source line ~L23):
+  //   charCodes = Array.from(word).map(char => this.charToNumber(char))
+  // The decisive state transition: charToNumber converts a char to its numeric
+  // code-point so the polynomial hash can treat the string as integers.
+  describe('charCodes worked example', () => {
+    it('should convert single ASCII char "a" to its code-point 97 (smallest valid input)', () => {
+      const hasher = new PolynomialHash();
+      // "a".codePointAt(0) = 97; no surrogate pair.
+      // Expected charToNumber output: 97
+      const result = hasher.charToNumber('a');
+      expect(result).toBe(97); // explicitly calculated: 'a'.charCodeAt(0) === 97
+    });
+
+    it('should hash single-char word "a" producing (0 * 37 + 97) % 101 = 97 (smallest valid hash)', () => {
+      const hasher = new PolynomialHash({ base: 37, modulus: 101 });
+      // charCodes for "a" = [97]
+      // hash step: 0 * 37 + 97 = 97; 97 % 101 = 97
+      expect(hasher.hash('a')).toBe(97); // independently calculated above
+    });
+
+    it('should hash ordinary two-char word "ab" step by step', () => {
+      const hasher = new PolynomialHash({ base: 37, modulus: 101 });
+      // charCodes for "ab": charToNumber('a')=97, charToNumber('b')=98
+      // Step 0 ('a'): (0*37+97)%101 = 97
+      // Step 1 ('b'): (97*37+98)%101 = 3687%101 = 51
+      expect(hasher.charToNumber('a')).toBe(97);
+      expect(hasher.charToNumber('b')).toBe(98);
+      // independently calculated: (97*37+98)%101 = 51
+      expect(hasher.hash('ab')).toBe(51);
+    });
+  });
 });

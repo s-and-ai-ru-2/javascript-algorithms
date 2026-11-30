@@ -69,7 +69,26 @@ export default class PolynomialHash {
   }
 
   /**
-   * Converts char to number.
+   * Converts a character to its numeric code-point value used by `hash`.
+   *
+   * For ASCII characters the value equals `char.codePointAt(0)`.
+   * For characters represented as a surrogate pair the high-surrogate's
+   * code-point is added to the low-surrogate shifted by 2^16 so that every
+   * Unicode scalar value maps to a distinct number.
+   *
+   * ### charCodes worked example (source line: `this.charToNumber(char)`)
+   *
+   * Input: single-character string `"a"` (smallest valid input)
+   *   charCode = 'a'.codePointAt(0)  → 97
+   *   surrogate = 'a'.codePointAt(1) → undefined  (no surrogate pair)
+   *   result                         → 97
+   *
+   * Input: two-character grapheme cluster rendered by a surrogate pair `"\u{20000}"`
+   *   The scalar U+20000 is encoded as the surrogate pair U+D840 / U+DC00.
+   *   charCode  = codePointAt(0)              → 131072  (the full scalar value)
+   *   surrogate = codePointAt(1)              → 56320   (0xDC00, the low surrogate)
+   *   surrogateShift = 2 ** 16               → 65536
+   *   result    = 131072 + 56320 * 65536     → 3 820 077 056
    *
    * @param {string} char
    * @return {number}
