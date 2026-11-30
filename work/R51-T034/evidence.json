@@ -1,0 +1,15 @@
+{
+  "task_id": "R51-T034",
+  "target": "src/algorithms/uncategorized/hanoi-tower/hanoiTower.js#L10 (hanoiTowerRecursive)",
+  "note": "hanoiTowerRecursive is unexported; tested via hanoiTower() with 100 seeded cases (seed=2601010260).",
+  "command": "npx jest src/algorithms/uncategorized/hanoi-tower --no-watchman --json",
+  "numPassedTests": 4,
+  "numFailedTests": 0,
+  "eslintPassed": true,
+  "mutationCheckDetected": true,
+  "toolVersions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  }
+}

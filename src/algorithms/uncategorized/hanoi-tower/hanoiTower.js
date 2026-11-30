@@ -1,6 +1,10 @@
 import Stack from '../../../data-structures/stack/Stack';
 
 /**
+ * Invariant (hanoiTowerRecursive): for integer `numberOfDiscs >= 1`, performs
+ * exactly `2^numberOfDiscs - 1` moves, never places a larger disc onto a smaller
+ * disc, and transfers `[1..numberOfDiscs]` from `fromPole` to `toPole` in order.
+ *
  * @param {number} numberOfDiscs
  * @param {Stack} fromPole
  * @param {Stack} withPole
