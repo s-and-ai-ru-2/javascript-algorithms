@@ -2,6 +2,18 @@
  * @param {string[]} set1
  * @param {string[]} set2
  * @return {string[]}
+ *
+ * Time complexity: O(m * n) where m = set1.length and n = set2.length.
+ *
+ * The algorithm fills an (n+1) × (m+1) DP matrix, performing exactly
+ * one comparison per cell in the fill phase and at most (m + n) steps
+ * in the traceback phase.  Total operations scale as the product of the
+ * two input lengths (worst-case quadratic in the length of the longer
+ * input when both inputs are equal length).
+ *
+ * This is a theoretical worst-case claim; actual observed operation counts
+ * may be lower when common elements are found early.  See work/R51-T039/
+ * for the empirical complexity experiment that supports this comment.
  */
 export default function longestCommonSubsequence(set1, set2) {
   // Init LCS matrix.
