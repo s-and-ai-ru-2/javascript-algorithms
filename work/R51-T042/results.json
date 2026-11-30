@@ -1,0 +1,102 @@
+{
+  "task": "R51-T042",
+  "description": "Define the supported boundaries of initCallbacks (breadthFirstSearch.js)",
+  "tool_versions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "jest": "30.1.3",
+    "python": "3.14.7"
+  },
+  "native_check": {
+    "command": "npm test -- src/algorithms/graph/breadth-first-search/__test__/breadthFirstSearch.test.js --no-coverage",
+    "test_count": 13,
+    "status": "PASS"
+  },
+  "boundary_table": [
+    {
+      "region": "Valid Boundary (Min)",
+      "input": "undefined (omitted argument)",
+      "expected_behavior": "Populates allowTraversal, enterVertex, leaveVertex with defaults",
+      "expected_status": "SUPPORTED",
+      "actual_status": "SUPPORTED",
+      "passed": true
+    },
+    {
+      "region": "Valid Boundary (Min)",
+      "input": "{} (empty object)",
+      "expected_behavior": "Populates allowTraversal, enterVertex, leaveVertex on object",
+      "expected_status": "SUPPORTED",
+      "actual_status": "SUPPORTED",
+      "passed": true
+    },
+    {
+      "region": "Valid Interior",
+      "input": "{ enterVertex: fn } (partial callback object)",
+      "expected_behavior": "Preserves custom enterVertex, defaults others",
+      "expected_status": "SUPPORTED",
+      "actual_status": "SUPPORTED",
+      "passed": true
+    },
+    {
+      "region": "Valid Boundary",
+      "input": "{ enterVertex: undefined, leaveVertex: null } (falsy callback properties)",
+      "expected_behavior": "Falls back via || to default stubs",
+      "expected_status": "SUPPORTED",
+      "actual_status": "SUPPORTED",
+      "passed": true
+    },
+    {
+      "region": "Exterior / Unsupported",
+      "input": "null",
+      "expected_behavior": "Throws TypeError on property assignment",
+      "expected_status": "UNSUPPORTED_TYPE_ERROR",
+      "actual_status": "UNSUPPORTED_TYPE_ERROR",
+      "passed": true
+    },
+    {
+      "region": "Exterior / Unsupported",
+      "input": "primitive (e.g. 123, 'callbacks')",
+      "expected_behavior": "Throws TypeError on property assignment in strict mode",
+      "expected_status": "UNSUPPORTED_TYPE_ERROR",
+      "actual_status": "UNSUPPORTED_TYPE_ERROR",
+      "passed": true
+    }
+  ],
+  "fixture_distances": [
+    {
+      "fixture": "BFS from A on edges A-B, A-C, B-D and isolated E",
+      "vertex": "A",
+      "expected_distance": 0,
+      "actual_distance": 0,
+      "passed": true
+    },
+    {
+      "fixture": "BFS from A on edges A-B, A-C, B-D and isolated E",
+      "vertex": "B",
+      "expected_distance": 1,
+      "actual_distance": 1,
+      "passed": true
+    },
+    {
+      "fixture": "BFS from A on edges A-B, A-C, B-D and isolated E",
+      "vertex": "C",
+      "expected_distance": 1,
+      "actual_distance": 1,
+      "passed": true
+    },
+    {
+      "fixture": "BFS from A on edges A-B, A-C, B-D and isolated E",
+      "vertex": "D",
+      "expected_distance": 2,
+      "actual_distance": 2,
+      "passed": true
+    },
+    {
+      "fixture": "BFS from A on edges A-B, A-C, B-D and isolated E",
+      "vertex": "E",
+      "expected_distance": "unreachable (undefined)",
+      "actual_distance": "unreachable (undefined)",
+      "passed": true
+    }
+  ]
+}

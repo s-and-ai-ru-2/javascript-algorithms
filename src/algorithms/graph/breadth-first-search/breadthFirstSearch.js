@@ -13,10 +13,29 @@ import Queue from '../../../data-structures/queue/Queue';
  */
 
 /**
+ * Contract & Boundary Table for initCallbacks(callbacks)
+ *
+ * Boundary Table:
+ * ----------------------------------------------------------------------------------
+ * Region        | Input (callbacks)              | Result / Behavior
+ * ----------------------------------------------------------------------------------
+ * Interior      | { allowTraversal, enter, leave}| Uses caller-supplied functions directly.
+ * Interior      | { enterVertex: fn }            | Preserves enterVertex; defaults others.
+ * Boundary (Min)| undefined (or omitted)         | Default param triggers: full defaults.
+ * Boundary (Min)| {} (empty object)              | Populates allowTraversal, enter, leave.
+ * Boundary (Min)| { enterVertex: undefined }     | Falsy values fallback to default stubs.
+ * Exterior/Unsup| null                           | Throws TypeError on property assignment.
+ * Exterior/Unsup| primitives (e.g. 123, "str")   | Throws TypeError in strict mode.
+ * ----------------------------------------------------------------------------------
+ *
+ * Mutation Behavior:
+ * - When passed an object, it sets properties on that object and returns it.
+ * - When omitted or undefined, creates and returns a new default object {}.
+ *
  * @param {Callbacks} [callbacks]
  * @returns {Callbacks}
  */
-function initCallbacks(callbacks = {}) {
+export function initCallbacks(callbacks = {}) {
   const initiatedCallback = callbacks;
 
   const stubCallback = () => {};
