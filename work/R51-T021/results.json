@@ -1,0 +1,46 @@
+{
+  "task": "R51-T021",
+  "command": "npx jest src/algorithms/linked-list/reverse-traversal/__test__/reverseTraversal.test.js",
+  "exit_code": 0,
+  "fixtures": {
+    "A->B->C": {
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "expected_traversal": [
+        "C",
+        "B",
+        "A"
+      ],
+      "links_unmutated": true
+    },
+    "single_node": {
+      "inputs": [
+        "only"
+      ],
+      "expected_traversal": [
+        "only"
+      ],
+      "links_unmutated": true
+    },
+    "repeated_values": {
+      "inputs": [
+        1,
+        2,
+        2
+      ],
+      "expected_traversal": [
+        2,
+        2,
+        1
+      ],
+      "links_unmutated": true
+    }
+  },
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v26.13.1"
+  }
+}
