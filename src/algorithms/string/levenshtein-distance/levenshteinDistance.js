@@ -1,4 +1,20 @@
 /**
+ * Calculates the Levenshtein distance between two strings using dynamic programming.
+ *
+ * Supported Boundary & Contract:
+ * - Inputs:
+ *   - a {string}: First string (empty string "" is supported boundary).
+ *   - b {string}: Second string (empty string "" is supported boundary).
+ * - Boundary cases:
+ *   - Both empty strings "" and "": distance = 0.
+ *   - One empty string, e.g. "a" and "": distance = 1 (or length of non-empty string).
+ *   - Identical strings, e.g. "cat" and "cat": distance = 0.
+ *   - General strings, e.g. "kitten" and "sitting": distance = 3.
+ * - Return:
+ *   - {number}: Unit-cost Levenshtein edit distance (non-negative integer).
+ * - Mutation & Dependencies:
+ *   - Pure function; does not mutate arguments or rely on external state.
+ *
  * @param {string} a
  * @param {string} b
  * @return {number}

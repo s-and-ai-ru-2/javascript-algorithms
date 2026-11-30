@@ -26,4 +26,27 @@ describe('levenshteinDistance', () => {
     // Needs to substitute the first 5 chars: INTEN by EXECU
     expect(levenshteinDistance('intention', 'execution')).toBe(5);
   });
+
+  describe('supported boundary tests', () => {
+    it('should correctly evaluate boundary fixtures "", "a"/"", "cat"/"cat", and "kitten"/"sitting"', () => {
+      // Empty / Empty boundary
+      expect(levenshteinDistance('', '')).toBe(0);
+
+      // Single character / Empty boundary
+      expect(levenshteinDistance('a', '')).toBe(1);
+      expect(levenshteinDistance('', 'a')).toBe(1);
+
+      // Identical strings boundary
+      expect(levenshteinDistance('cat', 'cat')).toBe(0);
+
+      // Unit-cost distance 3
+      expect(levenshteinDistance('kitten', 'sitting')).toBe(3);
+    });
+
+    it('should handle single character replacements and additions', () => {
+      expect(levenshteinDistance('a', 'b')).toBe(1);
+      expect(levenshteinDistance('ab', 'a')).toBe(1);
+      expect(levenshteinDistance('a', 'ab')).toBe(1);
+    });
+  });
 });

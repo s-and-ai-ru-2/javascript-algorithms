@@ -1,0 +1,35 @@
+{
+  "task": "R51-T022",
+  "command": "npx jest src/algorithms/string/levenshtein-distance/__test__/levenshteinDistance.test.js",
+  "exit_code": 0,
+  "boundary_table": [
+    {
+      "a": "",
+      "b": "",
+      "expected": 0,
+      "description": "both empty strings"
+    },
+    {
+      "a": "a",
+      "b": "",
+      "expected": 1,
+      "description": "single char vs empty"
+    },
+    {
+      "a": "cat",
+      "b": "cat",
+      "expected": 0,
+      "description": "identical strings"
+    },
+    {
+      "a": "kitten",
+      "b": "sitting",
+      "expected": 3,
+      "description": "classic edit distance 3"
+    }
+  ],
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v26.13.1"
+  }
+}
