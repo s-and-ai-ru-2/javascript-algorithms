@@ -1,0 +1,53 @@
+{
+  "task": "R51-T025",
+  "command": "npx jest src/algorithms/uncategorized/jump-game/__test__/greedyJumpGame.test.js",
+  "exit_code": 0,
+  "preconditions": {
+    "source_file": "src/algorithms/uncategorized/jump-game/greedyJumpGame.js",
+    "lines": [
+      {
+        "line": 31,
+        "code": "let leftGoodPosition = numbers.length - 1;",
+        "description": "Goal index initialization"
+      },
+      {
+        "line": 34,
+        "code": "for (let numberIndex = numbers.length - 2; numberIndex >= 0; numberIndex -= 1)",
+        "description": "Right-to-left scan"
+      }
+    ]
+  },
+  "fixtures": {
+    "smallest_valid_input": {
+      "input": [
+        0
+      ],
+      "expected": true
+    },
+    "ordinary_input": {
+      "input": [
+        2,
+        3,
+        1,
+        1,
+        4
+      ],
+      "expected": true
+    },
+    "interleaved_input": {
+      "input": [
+        3,
+        2,
+        1,
+        0,
+        4
+      ],
+      "expected": false
+    }
+  },
+  "repeatability": "Ran twice in fresh state and once after another input; verified zero side-effects and identical outputs",
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v26.13.1"
+  }
+}

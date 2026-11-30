@@ -14,6 +14,13 @@
  * position, we can reach the last index. Otherwise, that index
  * is called a "bad" one.
  *
+ * Observable Dependencies & Determinism:
+ * - This function is pure and has no external dependencies (no time, randomness,
+ *   network, or shared mutable state).
+ * - Precondition source lines:
+ *   - Line 31 establishes the initial target position: let leftGoodPosition = numbers.length - 1;
+ *   - Line 34 establishes the backwards iteration loop: for (numberIndex = numbers.length - 2; ...)
+ *
  * @param {number[]} numbers - array of possible jump length.
  * @return {boolean}
  */
