@@ -2,6 +2,7 @@ import depthFirstSearch from '../depth-first-search/depthFirstSearch';
 
 /**
  * Helper class for visited vertex metadata.
+ * Pure value container with no external dependencies; instantiated fresh per traversal.
  */
 class VisitMetadata {
   constructor({ discoveryTime, lowDiscoveryTime }) {

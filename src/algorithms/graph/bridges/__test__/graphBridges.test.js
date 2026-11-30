@@ -200,4 +200,39 @@ describe('graphBridges', () => {
     expect(bridges.length).toBe(1);
     expect(bridges[0].getKey()).toBe(edgeCD.getKey());
   });
+
+  it('should produce repeatable isolated results across repeated and interleaved runs', () => {
+    // Source preconditions: graphBridges.js lines 6-11 (pure VisitMetadata),
+    // lines 19-28 (fresh visitedSet, bridges, discoveryTime per call; graph has >= 1 vertex).
+    const buildSmallestGraph = () => {
+      const vA = new GraphVertex('A');
+      const vB = new GraphVertex('B');
+      const g = new Graph();
+      g.addEdge(new GraphEdge(vA, vB));
+      return g;
+    };
+
+    const buildOrdinaryGraph = () => {
+      const vA = new GraphVertex('A');
+      const vB = new GraphVertex('B');
+      const vC = new GraphVertex('C');
+      const vD = new GraphVertex('D');
+      const g = new Graph();
+      g.addEdge(new GraphEdge(vA, vB))
+        .addEdge(new GraphEdge(vB, vC))
+        .addEdge(new GraphEdge(vA, vC))
+        .addEdge(new GraphEdge(vC, vD));
+      return g;
+    };
+
+    const run1 = Object.keys(graphBridges(buildSmallestGraph()));
+    const run2 = Object.keys(graphBridges(buildSmallestGraph()));
+    const ordinaryRun = Object.keys(graphBridges(buildOrdinaryGraph()));
+    const run3AfterOrdinary = Object.keys(graphBridges(buildSmallestGraph()));
+
+    expect(run1).toEqual(['A_B']);
+    expect(run2).toEqual(['A_B']);
+    expect(ordinaryRun).toEqual(['C_D']);
+    expect(run3AfterOrdinary).toEqual(['A_B']);
+  });
 });
