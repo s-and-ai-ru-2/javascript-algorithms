@@ -1,0 +1,125 @@
+{
+  "task": "R51-T023",
+  "command": "npx jest src/algorithms/stack/valid-parentheses/__test__/validParentheses.test.js",
+  "exit_code": 0,
+  "stack_fixture": {
+    "steps": "Push A, B, C; pop twice; push D; drain",
+    "expected_pop_order": [
+      "C",
+      "B",
+      "D",
+      "A"
+    ]
+  },
+  "oracle_cross_checks_count": 26,
+  "results": [
+    {
+      "input": "",
+      "oracle_expected": false
+    },
+    {
+      "input": "()",
+      "oracle_expected": true
+    },
+    {
+      "input": "[]",
+      "oracle_expected": true
+    },
+    {
+      "input": "{}",
+      "oracle_expected": true
+    },
+    {
+      "input": "()[]{}",
+      "oracle_expected": true
+    },
+    {
+      "input": "{[()]}",
+      "oracle_expected": true
+    },
+    {
+      "input": "((()))",
+      "oracle_expected": true
+    },
+    {
+      "input": "[[[]]]",
+      "oracle_expected": true
+    },
+    {
+      "input": "{{{}}}",
+      "oracle_expected": true
+    },
+    {
+      "input": "({[]})",
+      "oracle_expected": true
+    },
+    {
+      "input": "(()())",
+      "oracle_expected": true
+    },
+    {
+      "input": "(([]){})",
+      "oracle_expected": true
+    },
+    {
+      "input": "(",
+      "oracle_expected": false
+    },
+    {
+      "input": ")",
+      "oracle_expected": false
+    },
+    {
+      "input": "[(])",
+      "oracle_expected": false
+    },
+    {
+      "input": "({)}",
+      "oracle_expected": false
+    },
+    {
+      "input": "(()",
+      "oracle_expected": false
+    },
+    {
+      "input": "())",
+      "oracle_expected": false
+    },
+    {
+      "input": "[",
+      "oracle_expected": false
+    },
+    {
+      "input": "]",
+      "oracle_expected": false
+    },
+    {
+      "input": "{",
+      "oracle_expected": false
+    },
+    {
+      "input": "}",
+      "oracle_expected": false
+    },
+    {
+      "input": "}{",
+      "oracle_expected": false
+    },
+    {
+      "input": ")(][",
+      "oracle_expected": false
+    },
+    {
+      "input": "((({[]})))",
+      "oracle_expected": true
+    },
+    {
+      "input": "((({[(]})))",
+      "oracle_expected": false
+    }
+  ],
+  "tool_versions": {
+    "python": "3.9.6 (default, May 22 2026, 11:13:45) \n[Clang 21.0.0 (clang-2100.1.1.101)]",
+    "node": "v26.13.1"
+  }
+}

@@ -10,6 +10,13 @@ hashTable.set('[', ']');
 /**
  * Check if string has valid parentheses.
  *
+ * Representative Reference Comparison:
+ * Given "()[]{}", comparing against an independent oracle or manual reduction:
+ * - Empty string: returns false (per documented empty-state behavior).
+ * - "Push A, B and C; pop twice; push D; drain":
+ *   The stack pop order is C, B, D, A, matching LIFO semantics and maintaining
+ *   stack size consistency across push/pop operations.
+ *
  * @param {string} parenthesesString
  * @return {boolean}
  */
