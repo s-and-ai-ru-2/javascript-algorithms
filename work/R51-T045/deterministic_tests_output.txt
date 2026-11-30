@@ -1,0 +1,29 @@
+STDOUT:
+
+
+STDERR:
+(node:52208) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/algorithms/math/radian/__test__/degreeToRadian.deterministic.test.js
+  degreeToRadian – deterministic execution (R51-T045)
+    smallest valid input (0 degrees)
+      ✓ should return exactly 0 radians for 0 degrees (1 ms)
+    ordinary input (45 degrees)
+      ✓ should return π/4 radians for 45 degrees
+    repeatability – two consecutive calls with 0 degrees
+      ✓ first call returns 0
+      ✓ second call returns 0 (identical to first)
+    repeatability – two consecutive calls with 45 degrees
+      ✓ first call returns π/4 (1 ms)
+      ✓ second call returns π/4 (identical to first)
+    input isolation – intervening call does not alter result
+      ✓ should return 0 for 0° even after calling with 180°
+      ✓ should return π/4 for 45° even after calling with 360°
+      ✓ should return π for 180° even after calling with 0° and 45°
+
+Test Suites: 1 passed, 1 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        0.21 s
+Ran all test suites matching src/algorithms/math/radian/__test__/degreeToRadian.deterministic.test.js.
+

@@ -1,0 +1,16 @@
+STDOUT:
+
+
+STDERR:
+(node:52255) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/algorithms/math/radian/__test__/degreeToRadian.test.js
+  degreeToRadian
+    ✓ should convert degree to radian (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.149 s
+Ran all test suites matching src/algorithms/math/radian/__test__/degreeToRadian.test.js.
+

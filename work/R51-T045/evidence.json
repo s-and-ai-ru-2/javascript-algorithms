@@ -1,0 +1,35 @@
+{
+  "task": "R51-T045",
+  "student": "Kavya Garg (2601010183)",
+  "timestamp": "2026-11-30T16:08:25.970754+00:00",
+  "tool_versions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python3": "Python 3.14.7"
+  },
+  "source_file": "src/algorithms/math/radian/degreeToRadian.js",
+  "function": "degreeToRadian (line 5)",
+  "dependency_analysis": "degreeToRadian is a pure function. It uses only its `degree` parameter and the built-in constant Math.PI. No external state, no time/randomness/network/UI dependencies, no side effects.",
+  "test_inputs": {
+    "smallest_valid": {
+      "input": 0,
+      "expected": 0,
+      "unit": "radians"
+    },
+    "ordinary": {
+      "input": 45,
+      "expected": 0.7853981633974483,
+      "unit": "radians (\u03c0/4)"
+    }
+  },
+  "deterministic_tests": {
+    "command": "npx jest --no-cache --verbose src/algorithms/math/radian/__test__/degreeToRadian.deterministic.test.js",
+    "exit_code": 0,
+    "passed": true
+  },
+  "repository_tests": {
+    "command": "npx jest --no-cache --verbose src/algorithms/math/radian/__test__/degreeToRadian.test.js",
+    "exit_code": 0,
+    "passed": true
+  }
+}
