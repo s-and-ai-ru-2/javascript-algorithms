@@ -31,4 +31,21 @@ describe('regularExpressionMatching', () => {
     expect(regularExpressionMatching('abba', 'a*b*.c')).toBe(false);
     expect(regularExpressionMatching('abba', '.*c')).toBe(false);
   });
+
+  it('should match an independent RegExp oracle across small valid inputs', () => {
+    // Source preconditions: regularExpressionMatching.js lines 7-11 (string, pattern).
+    // Smallest valid input: ('', '') -> true; ordinary input: ('aab', 'c*a*b') -> true.
+    expect(regularExpressionMatching('', '')).toBe(true);
+    expect(regularExpressionMatching('aab', 'c*a*b')).toBe(true);
+
+    const strings = ['', 'a', 'b', 'aa', 'ab', 'ba', 'aab'];
+    const patterns = ['', 'a', '.', 'a*', '.*', 'a*b', 'c*a*b'];
+
+    strings.forEach((str) => {
+      patterns.forEach((pat) => {
+        const oracle = new RegExp(`^${pat}$`).test(str);
+        expect(regularExpressionMatching(str, pat)).toBe(oracle);
+      });
+    });
+  });
 });

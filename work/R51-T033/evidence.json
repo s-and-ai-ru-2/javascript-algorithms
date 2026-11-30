@@ -1,0 +1,34 @@
+{
+  "task_id": "R51-T033",
+  "target": "src/algorithms/string/regular-expression-matching/regularExpressionMatching.js#L11",
+  "oracle": "Native JS RegExp('^' + pattern + '$').test(str) over 49 (7x7) string/pattern pairs",
+  "command": "npx jest src/algorithms/string/regular-expression-matching --no-watchman --json",
+  "numPassedTests": 2,
+  "numFailedTests": 0,
+  "eslintPassed": true,
+  "toolVersions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  },
+  "representative_cases": [
+    {
+      "string": "",
+      "pattern": "",
+      "expected": true,
+      "source_line": "regularExpressionMatching.js#L33"
+    },
+    {
+      "string": "aab",
+      "pattern": "c*a*b",
+      "expected": true,
+      "source_line": "regularExpressionMatching.js#L87-L96"
+    },
+    {
+      "string": "ab",
+      "pattern": "a*",
+      "expected": false,
+      "source_line": "regularExpressionMatching.js#L98"
+    }
+  ]
+}
