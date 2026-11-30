@@ -4,6 +4,12 @@ const ANY_CHAR = '.';
 /**
  * Dynamic programming approach.
  *
+ * Representative example:
+ * - regularExpressionMatching('aab', 'c*a*b') === true:
+ *   'c*' matches zero 'c's, 'a*' matches 'aa', and 'b' matches 'b'.
+ *
+ * Preconditions: `string` and `pattern` are strings; `*` follows a preceding character.
+ *
  * @param {string} string
  * @param {string} pattern
  * @return {boolean}
