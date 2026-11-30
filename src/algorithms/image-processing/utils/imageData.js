@@ -10,6 +10,19 @@
 
 /**
  * Helper function that returns the color of the pixel.
+ *
+ * Preconditions:
+ * - Line ~26: img has numeric width and coordinate has integer x, y
+ *   (0 <= x < width, 0 <= y < height).
+ * - Line ~27: data has RGBA format (cellsPerColor = 4), requiring
+ *   data.length >= width * height * 4.
+ *
+ * Representative Worked Result:
+ * - Input: img with width = 3, height = 2, coordinate = { x: 1, y: 1 }.
+ *   Linear index: i = y * width + x = 1 * 3 + 1 = 4.
+ *   Byte offset: i * cellsPerColor = 4 * 4 = 16.
+ *   Result: returns Uint8ClampedArray view of img.data at range [16, 20).
+ *
  * @param {ImageData} img
  * @param {PixelCoordinate} coordinate
  * @returns {PixelColor}
