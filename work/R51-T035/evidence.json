@@ -1,0 +1,44 @@
+{
+  "task_id": "R51-T035",
+  "target": "src/algorithms/graph/bridges/graphBridges.js#L6 (VisitMetadata)",
+  "external_dependencies": "None (VisitMetadata is a pure 2-field class; visitedSet/discoveryTime are local to graphBridges).",
+  "command": "npx jest src/algorithms/graph/bridges --no-watchman --json",
+  "numPassedTests": 7,
+  "numFailedTests": 0,
+  "eslintPassed": true,
+  "toolVersions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  },
+  "cases": [
+    {
+      "run": "smallest (A-B) #1",
+      "expected": [
+        "A_B"
+      ],
+      "source_line": "graphBridges.js#L19-L28"
+    },
+    {
+      "run": "smallest (A-B) #2",
+      "expected": [
+        "A_B"
+      ],
+      "source_line": "graphBridges.js#L19-L28"
+    },
+    {
+      "run": "ordinary (A-B-C-A, C-D)",
+      "expected": [
+        "C_D"
+      ],
+      "source_line": "graphBridges.js#L81-L84"
+    },
+    {
+      "run": "smallest (A-B) #3 after ordinary",
+      "expected": [
+        "A_B"
+      ],
+      "source_line": "graphBridges.js#L19-L28"
+    }
+  ]
+}
