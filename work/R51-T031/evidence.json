@@ -1,0 +1,40 @@
+{
+  "task_id": "R51-T031",
+  "target": "src/algorithms/sets/knapsack-problem/Knapsack.js#L75 (knapsackMatrix)",
+  "note": "knapsackMatrix is a local DP table inside solveZeroOneKnapsackProblem(); the issue template's determinant([[1,2],[3,4]])=-2 fixture does not apply.",
+  "command": "npx jest src/algorithms/sets/knapsack-problem --no-watchman --json",
+  "numPassedTests": 11,
+  "numFailedTests": 0,
+  "eslintPassed": true,
+  "toolVersions": {
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "python": "3.14.7"
+  },
+  "cases": [
+    {
+      "name": "1 item, weightLimit=1",
+      "expected": {
+        "totalValue": 10,
+        "totalWeight": 1
+      },
+      "actual": "passed"
+    },
+    {
+      "name": "2 items, weightLimit=0",
+      "expected": {
+        "totalValue": 0,
+        "totalWeight": 0
+      },
+      "actual": "passed"
+    },
+    {
+      "name": "repeated value/weight, no item mutation",
+      "expected": {
+        "totalValue": 3,
+        "totalWeight": 2
+      },
+      "actual": "passed"
+    }
+  ]
+}

@@ -159,4 +159,43 @@ describe('Knapsack', () => {
     expect(knapsack.selectedItems[3].toString()).toBe('v12 w3 x 1');
     expect(knapsack.selectedItems[4].toString()).toBe('v5 w2 x 2');
   });
+
+  it('should handle 0/1 knapsack smallest supported input (1 item, weightLimit 1)', () => {
+    const item = new KnapsackItem({ value: 10, weight: 1 });
+    const knapsack = new Knapsack([item], 1);
+
+    knapsack.solveZeroOneKnapsackProblem();
+
+    expect(knapsack.totalValue).toBe(10);
+    expect(knapsack.totalWeight).toBe(1);
+    expect(knapsack.selectedItems.length).toBe(1);
+    expect(knapsack.selectedItems[0].toString()).toBe('v10 w1 x 1');
+  });
+
+  it('should handle 0/1 knapsack zero-capacity boundary (weightLimit 0)', () => {
+    const possibleKnapsackItems = [
+      new KnapsackItem({ value: 10, weight: 2 }),
+      new KnapsackItem({ value: 5, weight: 1 }),
+    ];
+    const knapsack = new Knapsack(possibleKnapsackItems, 0);
+
+    knapsack.solveZeroOneKnapsackProblem();
+
+    expect(knapsack.totalValue).toBe(0);
+    expect(knapsack.totalWeight).toBe(0);
+    expect(knapsack.selectedItems).toEqual([]);
+  });
+
+  it('should not mutate input KnapsackItem instances during 0/1 knapsack solve', () => {
+    const itemA = new KnapsackItem({ value: 3, weight: 2 });
+    const itemB = new KnapsackItem({ value: 3, weight: 2 });
+    const knapsack = new Knapsack([itemA, itemB], 2);
+
+    knapsack.solveZeroOneKnapsackProblem();
+
+    expect(knapsack.totalValue).toBe(3);
+    expect(knapsack.totalWeight).toBe(2);
+    expect(itemA.quantity).toBe(1);
+    expect(itemB.quantity).toBe(1);
+  });
 });

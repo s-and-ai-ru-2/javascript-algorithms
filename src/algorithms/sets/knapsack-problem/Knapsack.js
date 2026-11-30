@@ -70,6 +70,9 @@ export default class Knapsack {
     this.selectedItems = [];
 
     // Create knapsack values matrix.
+    // Contract: knapsackMatrix is a (possibleItems.length) x (weightLimit + 1) DP table
+    // where knapsackMatrix[i][w] stores the max value using items[0..i] within weight w.
+    // Preconditions: possibleItems.length >= 1, weightLimit >= 0 (integer).
     const numberOfRows = this.possibleItems.length;
     const numberOfColumns = this.weightLimit;
     const knapsackMatrix = Array(numberOfRows).fill(null).map(() => {
@@ -134,7 +137,9 @@ export default class Knapsack {
         // Check if there are several items with the same weight but with the different values.
         // We need to add highest item in the matrix that is possible to get the highest value.
         const prevSumValue = knapsackMatrix[itemIndex - 1][weightIndex];
-        const prevPrevSumValue = knapsackMatrix[itemIndex - 2][weightIndex];
+        const prevPrevSumValue = itemIndex >= 2
+          ? knapsackMatrix[itemIndex - 2][weightIndex]
+          : 0;
         if (
           !prevSumValue
           || (prevSumValue && prevPrevSumValue !== prevSumValue)
@@ -147,6 +152,10 @@ export default class Knapsack {
       }
 
       itemIndex -= 1;
+    }
+
+    if (this.possibleItems.length === 1 && knapsackMatrix[0][weightIndex] > 0) {
+      this.selectedItems.push(this.possibleItems[0]);
     }
   }
 
