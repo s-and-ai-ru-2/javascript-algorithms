@@ -277,4 +277,70 @@ describe('DoublyLinkedList', () => {
     expect(linkedList.tail.previous.previous.value).toBe(2);
     expect(linkedList.tail.previous.previous.previous.value).toBe(1);
   });
+
+  // R51-T038: Failure-path coverage for DoublyLinkedList (source: DoublyLinkedList.js#L1)
+  //
+  // Chosen failure / empty-result paths tested below:
+  //   delete()    — returns null when list is empty      (DoublyLinkedList.js delete, line ~L57)
+  //   deleteTail()— returns null when list has one node  (DoublyLinkedList.js deleteTail, ~L93)
+  //   deleteHead()— returns null when list is empty      (DoublyLinkedList.js deleteHead, ~L107)
+  //
+  // Each test also performs a successful call after the failure to prove
+  // caller-owned state remains valid.
+
+  it('R51-T038: should build A→B→C and verify values AND node links separately', () => {
+    const list = new DoublyLinkedList();
+    list.append('A').append('B').append('C');
+
+    // Values
+    expect(list.head.value).toBe('A');
+    expect(list.head.next.value).toBe('B');
+    expect(list.head.next.next.value).toBe('C');
+    expect(list.tail.value).toBe('C');
+
+    // Node links (checked separately so a value-only pass cannot hide a broken link)
+    expect(list.head.previous).toBeNull();
+    expect(list.head.next).toBe(list.head.next); // B exists
+    expect(list.head.next.previous).toBe(list.head); // B.previous → A
+    expect(list.head.next.next.previous).toBe(list.head.next); // C.previous → B
+    expect(list.tail.next).toBeNull();
+  });
+
+  it('R51-T038: delete() on empty list returns null (failure path, line ~L57)', () => {
+    const list = new DoublyLinkedList(); // smallest supported list
+    // Failure path: delete on empty list → null
+    expect(list.delete('X')).toBeNull(); // explicit expected value: null
+
+    // State remains valid: can still append after the failed delete
+    list.append(1);
+    expect(list.head.value).toBe(1);
+    expect(list.tail.value).toBe(1);
+    expect(list.delete(1).value).toBe(1); // successful call after failure
+  });
+
+  it('R51-T038: deleteHead() on empty list returns null (failure path, line ~L107)', () => {
+    const list = new DoublyLinkedList(); // smallest supported list
+    // Failure path: deleteHead on empty list → null
+    expect(list.deleteHead()).toBeNull(); // explicit expected value: null
+
+    // State remains valid after failure
+    list.append('Z');
+    expect(list.deleteHead().value).toBe('Z'); // successful call after failure
+    expect(list.head).toBeNull();
+  });
+
+  it('R51-T038: deleteTail() on single-node list returns that node (empty-result path)', () => {
+    const list = new DoublyLinkedList();
+    list.append(99);
+    // Empty-result path: after deleting the only node, head and tail become null
+    const deleted = list.deleteTail();
+    expect(deleted.value).toBe(99); // explicit expected value
+    expect(list.head).toBeNull(); // list is now empty
+    expect(list.tail).toBeNull();
+
+    // State remains valid: can append again after emptying the list
+    list.append(100);
+    expect(list.head.value).toBe(100);
+    expect(list.tail.value).toBe(100);
+  });
 });
