@@ -2,13 +2,31 @@ import ComplexNumber from '../complex-number/ComplexNumber';
 import bitLength from '../bits/bitLength';
 
 /**
- * Returns the number which is the flipped binary representation of input.
+ * Contract: reverseBits(input, bitsCount)
  *
- * @param {number} input
- * @param {number} bitsCount
- * @return {number}
+ * Public Contract:
+ * - Purpose: Computes the bit-reversal permutation index of length `bitsCount`.
+ *   Specifically, it reverses the sequence of the least-significant `bitsCount` bits
+ *   of a non-negative integer `input` (mapping bit at index i to index bitsCount - 1 - i).
+ * - Inputs:
+ *   @param {number} input - Non-negative integer whose bit sequence is to be reversed.
+ *   @param {number} bitsCount - Non-negative integer bit-width of reversal window.
+ * - Output:
+ *   @return {number} Non-negative integer representing the bit-reversed value.
+ * - Preconditions:
+ *   - `input` is an integer >= 0.
+ *   - `bitsCount` is an integer >= 0 (bitsCount <= 31 for standard 32-bit bitwise safety).
+ * - Postconditions:
+ *   - If bitsCount == 0: returns 0 (empty bit sequence reversed is 0).
+ *   - If bitsCount == 1: returns input & 1 (singleton [0] -> [0] = 0, [1] -> [1] = 1).
+ *   - For a 3-bit sequence [A, B, C] (input = 4*A + 2*B + C):
+ *     returns [C, B, A] (output = 4*C + 2*B + A).
+ *   - Pure function: produces no observable mutation on inputs or external state.
+ *   - Strings / representation note: Operates strictly on numerical integer bit sequences.
+ *     Unlike character strings where Unicode code points may comprise multiple bytes/units,
+ *     each bit unit here is an atomic binary scalar (0 or 1).
  */
-function reverseBits(input, bitsCount) {
+export function reverseBits(input, bitsCount) {
   let reversedBits = 0;
 
   for (let bitIndex = 0; bitIndex < bitsCount; bitIndex += 1) {

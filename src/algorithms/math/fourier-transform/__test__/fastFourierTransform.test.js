@@ -1,4 +1,4 @@
-import fastFourierTransform from '../fastFourierTransform';
+import fastFourierTransform, { reverseBits } from '../fastFourierTransform';
 import ComplexNumber from '../../complex-number/ComplexNumber';
 
 /**
@@ -97,5 +97,96 @@ describe('fastFourierTransform', () => {
 
     expect(sequencesApproximatelyEqual(expectedOutput, output, delta)).toBe(true);
     expect(sequencesApproximatelyEqual(input, invertedOutput, delta)).toBe(true);
+  });
+
+  // R51-T041: Focused regression tests and contract lockdown for reverseBits
+  // Source: src/algorithms/math/fourier-transform/fastFourierTransform.js
+  describe('reverseBits contract regression tests (R51-T041)', () => {
+    it('should return 0 for empty supported value (bitsCount = 0)', () => {
+      // Smallest supported input: bitsCount = 0
+      // Reversing an empty 0-bit sequence produces 0.
+      expect(reverseBits(0, 0)).toBe(0);
+    });
+
+    it('should correctly reverse singleton inputs (bitsCount = 1)', () => {
+      // Single-element bit sequence:
+      // input 0 -> [0] -> reverse is [0] -> 0
+      expect(reverseBits(0, 1)).toBe(0);
+      // input 1 -> [1] -> reverse is [1] -> 1
+      expect(reverseBits(1, 1)).toBe(1);
+    });
+
+    it('should reverse three-element sequences [A,B,C] to [C,B,A] (bitsCount = 3)', () => {
+      // Fixture: three-element sequence [A, B, C] whose reverse is [C, B, A]
+      // Case 1: [A, B, C] = [1, 0, 0] (input = 4) -> [C, B, A] = [0, 0, 1] (expected = 1)
+      expect(reverseBits(4, 3)).toBe(1);
+
+      // Case 2: [A, B, C] = [0, 0, 1] (input = 1) -> [C, B, A] = [1, 0, 0] (expected = 4)
+      expect(reverseBits(1, 3)).toBe(4);
+
+      // Case 3: [A, B, C] = [1, 1, 0] (input = 6) -> [C, B, A] = [0, 1, 1] (expected = 3)
+      expect(reverseBits(6, 3)).toBe(3);
+
+      // Case 4: [A, B, C] = [0, 1, 1] (input = 3) -> [C, B, A] = [1, 1, 0] (expected = 6)
+      expect(reverseBits(3, 3)).toBe(6);
+    });
+
+    it('should correctly handle repeated-value and domain boundary cases', () => {
+      // Repeated 0s: [0, 0, 0] (input = 0) -> [0, 0, 0] (expected = 0)
+      expect(reverseBits(0, 3)).toBe(0);
+
+      // Repeated 1s: [1, 1, 1] (input = 7) -> [1, 1, 1] (expected = 7)
+      expect(reverseBits(7, 3)).toBe(7);
+
+      // Palindrome / symmetric sequence: [1, 0, 1] (input = 5) -> [1, 0, 1] (expected = 5)
+      expect(reverseBits(5, 3)).toBe(5);
+
+      // Palindrome / symmetric sequence: [0, 1, 0] (input = 2) -> [0, 1, 0] (expected = 2)
+      expect(reverseBits(2, 3)).toBe(2);
+    });
+
+    it('should correctly reverse ordinary 4-bit values (bitsCount = 4)', () => {
+      // Ordinary 4-bit sequence [0, 0, 0, 1] (input = 1) -> [1, 0, 0, 0] (expected = 8)
+      expect(reverseBits(1, 4)).toBe(8);
+
+      // Ordinary 4-bit sequence [0, 0, 1, 1] (input = 3) -> [1, 1, 0, 0] (expected = 12)
+      expect(reverseBits(3, 4)).toBe(12);
+
+      // Ordinary 4-bit sequence [1, 0, 1, 1] (input = 11) -> [1, 1, 0, 1] (expected = 13)
+      expect(reverseBits(11, 4)).toBe(13);
+    });
+
+    it('should verify mutation freedom: no mutation of arguments or external state', () => {
+      const inputArg = 6;
+      const bitsCountArg = 3;
+
+      // Call reverseBits and test returned value separately from mutation checks
+      const result = reverseBits(inputArg, bitsCountArg);
+      expect(result).toBe(3);
+
+      // Verify arguments remain strictly unmodified
+      expect(inputArg).toBe(6);
+      expect(bitsCountArg).toBe(3);
+
+      // Verify idempotency / pure execution across multiple calls
+      const repeatResult = reverseBits(inputArg, bitsCountArg);
+      expect(repeatResult).toBe(result);
+    });
+
+    it('should distinguish string code points from bytes/bits as documented', () => {
+      // Distinguishing Unicode code points from code units / bytes:
+      // Multi-byte Unicode scalar (e.g. emoji '😀' = U+1F600) has 2 UTF-16 code units (bytes)
+      // but represents a single code point.
+      const codePointString = '😀';
+      expect(codePointString.length).toBe(2); // UTF-16 code units
+      expect(Array.from(codePointString).length).toBe(1); // Unicode code point
+
+      // For binary bit sequences, reverseBits operates on individual bit scalars:
+      // Binary sequence '110' has 3 code points, matching bits [1, 1, 0]
+      const binarySequence = '110';
+      const reversedBinary = Array.from(binarySequence).reverse().join('');
+      expect(reversedBinary).toBe('011');
+      expect(reverseBits(parseInt(binarySequence, 2), 3)).toBe(parseInt(reversedBinary, 2));
+    });
   });
 });
