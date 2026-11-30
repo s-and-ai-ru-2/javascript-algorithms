@@ -1,5 +1,14 @@
 import Sort from '../Sort';
 
+/**
+ * Insertion sort implementation.
+ *
+ * Sorting Invariant:
+ * - Output is weakly monotonic (ordered ascending according to comparator:
+ *   for all 0 <= i < j < n, array[i] <= array[j]).
+ * - Output preserves input element multiplicities (permutation invariant).
+ * - Contract: Does not mutate the input array (returns a new sorted copy).
+ */
 export default class InsertionSort extends Sort {
   sort(originalArray) {
     const array = [...originalArray];
