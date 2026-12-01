@@ -1,0 +1,17 @@
+$ npm ci --no-audit --no-fund
+PASS npm ci from package-lock.json
+$ npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T046/jest-results.json
+PASS npm test (full suite, --ci)
+PASS suite ran a nonzero number of tests
+PASS sieve test file executed
+PASS all sieve tests passed
+$ npx eslint src/algorithms/math/sieve-of-eratosthenes/sieveOfEratosthenes.js src/algorithms/math/sieve-of-eratosthenes/__test__/sieveOfEratosthenes.test.js
+PASS eslint on changed files
+PASS sieveOfEratosthenes(1) == []
+PASS sieveOfEratosthenes(2) == [2]
+PASS sieveOfEratosthenes(9) == [2, 3, 5, 7]
+PASS sieveOfEratosthenes(11) == [2, 3, 5, 7, 11]
+PASS sieveOfEratosthenes(12) == [2, 3, 5, 7, 11]
+PASS before == after for n in 0..1000
+
+PASS: 0 failure(s). Details in /home/claude/javascript-algorithms/work/R51-T046/results.json

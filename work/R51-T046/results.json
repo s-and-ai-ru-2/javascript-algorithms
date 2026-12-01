@@ -1,0 +1,128 @@
+{
+  "commands": [
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T046/jest-results.json",
+      "exit": 0
+    },
+    {
+      "cmd": "npx eslint src/algorithms/math/sieve-of-eratosthenes/sieveOfEratosthenes.js src/algorithms/math/sieve-of-eratosthenes/__test__/sieveOfEratosthenes.test.js",
+      "exit": 0
+    }
+  ],
+  "fixture": [
+    {
+      "input": 1,
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "input": 2,
+      "expected": [
+        2
+      ],
+      "actual": [
+        2
+      ],
+      "pass": true
+    },
+    {
+      "input": 9,
+      "expected": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "pass": true
+    },
+    {
+      "input": 11,
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pass": true
+    },
+    {
+      "input": 12,
+      "expected": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "actual": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "pass": true
+    }
+  ],
+  "equivalence": {
+    "range": [
+      0,
+      1000
+    ],
+    "inputs_compared": 1001,
+    "mismatches": []
+  },
+  "versions": {
+    "python": "Python 3.13.18",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "85293e3e2b88f4d2ce330d956b139cf628aa1e82"
+  },
+  "jest_totals": {
+    "numTotalTestSuites": 178,
+    "numTotalTests": 590,
+    "numPassedTests": 590,
+    "numFailedTests": 0
+  },
+  "sieve_tests": [
+    {
+      "title": "should find all primes less than or equal to n",
+      "status": "passed"
+    },
+    {
+      "title": "should handle the smallest supported inputs",
+      "status": "passed"
+    },
+    {
+      "title": "should treat maxNumber as an inclusive upper bound",
+      "status": "passed"
+    },
+    {
+      "title": "should return a new ascending array on every call",
+      "status": "passed"
+    }
+  ],
+  "result": "PASS",
+  "failures": []
+}
