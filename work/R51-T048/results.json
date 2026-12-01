@@ -1,0 +1,138 @@
+{
+  "commands": [
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T048/jest-results.json",
+      "exit": 0
+    },
+    {
+      "cmd": "npx eslint src/algorithms/math/factorial/factorial.js src/algorithms/math/factorial/__test__/factorialEmptyProduct.test.js",
+      "exit": 0
+    }
+  ],
+  "branch_lines": [
+    {
+      "role": "initial value returned when the loop is skipped",
+      "line": "src/algorithms/math/factorial/factorial.js:9",
+      "pinned_line": 6,
+      "expected_code": "let result = 1;",
+      "actual_code": "let result = 1;",
+      "pass": true
+    },
+    {
+      "role": "loop guard: false at once when number < 2",
+      "line": "src/algorithms/math/factorial/factorial.js:11",
+      "pinned_line": 8,
+      "expected_code": "for (let i = 2; i <= number; i += 1)",
+      "actual_code": "for (let i = 2; i <= number; i += 1) {",
+      "pass": true
+    },
+    {
+      "role": "loop body (must NOT run on the empty-product path)",
+      "line": "src/algorithms/math/factorial/factorial.js:12",
+      "pinned_line": 9,
+      "expected_code": "result *= i;",
+      "actual_code": "result *= i;",
+      "pass": true
+    },
+    {
+      "role": "return of the unchanged initial value",
+      "line": "src/algorithms/math/factorial/factorial.js:15",
+      "pinned_line": 12,
+      "expected_code": "return result;",
+      "actual_code": "return result;",
+      "pass": true
+    }
+  ],
+  "fixture": [
+    {
+      "input": 0,
+      "expected": 1,
+      "actual": 1,
+      "expected_iterations": 0,
+      "actual_iterations": 0,
+      "threw": false
+    },
+    {
+      "input": 1,
+      "expected": 1,
+      "actual": 1,
+      "expected_iterations": 0,
+      "actual_iterations": 0,
+      "threw": false
+    },
+    {
+      "input": 2,
+      "expected": 2,
+      "actual": 2,
+      "expected_iterations": 1,
+      "actual_iterations": 1,
+      "threw": false
+    },
+    {
+      "input": 5,
+      "expected": 120,
+      "actual": 120,
+      "expected_iterations": 4,
+      "actual_iterations": 4,
+      "threw": false
+    }
+  ],
+  "versions": {
+    "python": "Python 3.13.18",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "3b43cff50b5a30666afed267cac652c4ba8e150f"
+  },
+  "jest_totals": {
+    "numTotalTestSuites": 179,
+    "numTotalTests": 590,
+    "numPassedTests": 590,
+    "numFailedTests": 0
+  },
+  "new_tests": [
+    {
+      "title": "should return 1 for 0 and 1 without running the loop",
+      "status": "passed"
+    },
+    {
+      "title": "should multiply once for 2 and normally for 5",
+      "status": "passed"
+    },
+    {
+      "title": "should still compute normally after the empty-product case",
+      "status": "passed"
+    }
+  ],
+  "sequence": {
+    "inputs": [
+      0,
+      5,
+      0,
+      2
+    ],
+    "expected": [
+      1,
+      120,
+      1,
+      2
+    ],
+    "actual": [
+      1,
+      120,
+      1,
+      2
+    ]
+  },
+  "out_of_domain_observations": {
+    "-1": 1,
+    "2.5": 2
+  },
+  "result": "PASS",
+  "failures": []
+}
