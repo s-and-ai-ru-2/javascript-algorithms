@@ -1,0 +1,19 @@
+{
+  "source": "src/algorithms/graph/depth-first-search/depthFirstSearch.js",
+  "target_branch": "initCallbacks fallback for missing allowTraversal at line 36",
+  "graph": {
+    "directed": true,
+    "vertices": ["A", "B", "C", "D"],
+    "edges": [["A", "B"], ["B", "C"], ["C", "A"]],
+    "isolated": ["D"],
+    "start": "A"
+  },
+  "expected": {
+    "entry_trace": ["A", "B", "C", "A"],
+    "leave_trace": ["A", "C", "B", "A"],
+    "D_visited": false,
+    "vertex_keys_after": ["A", "B", "C", "D"],
+    "edge_count_after": 3,
+    "follow_up_call_succeeds": true
+  }
+}
