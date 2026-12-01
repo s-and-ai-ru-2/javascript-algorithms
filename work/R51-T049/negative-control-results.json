@@ -1,0 +1,450 @@
+{
+  "commands": [
+    {
+      "cmd": "npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T049/jest-results.json",
+      "exit": 1
+    },
+    {
+      "cmd": "npx eslint src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js src/algorithms/graph/strongly-connected-components/__test__/stronglyConnectedComponents.test.js",
+      "exit": 0
+    },
+    {
+      "cmd": "node work/R51-T049/bench.js",
+      "exit": 0
+    }
+  ],
+  "source_lines": [
+    {
+      "role": "function under test",
+      "line": "src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:21",
+      "pinned_line": 8,
+      "expected_code": "function getVerticesSortedByDfsFinishTime(graph)",
+      "actual_code": "function getVerticesSortedByDfsFinishTime(graph) {",
+      "pass": true
+    },
+    {
+      "role": "one O(V) scan of all vertices",
+      "line": "src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:33",
+      "pinned_line": 20,
+      "expected_code": "graph.getAllVertices().forEach",
+      "actual_code": "graph.getAllVertices().forEach((vertex) => {",
+      "pass": true
+    },
+    {
+      "role": "per-restart O(remaining) scan: loop guard",
+      "line": "src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:58",
+      "pinned_line": 45,
+      "expected_code": "while (Object.values(notVisitedVerticesSet).length)",
+      "actual_code": "while (Object.values(notVisitedVerticesSet).length) {",
+      "pass": true
+    },
+    {
+      "role": "per-restart O(remaining) scan: root pick",
+      "line": "src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:60",
+      "pinned_line": 47,
+      "expected_code": "const startVertexKey = Object.keys(notVisitedVerticesSet)[0];",
+      "actual_code": "const startVertexKey = Object.keys(notVisitedVerticesSet).pop();",
+      "pass": false
+    },
+    {
+      "role": "result order: push on leave (decreasing finish time from top)",
+      "line": "src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:49",
+      "pinned_line": 36,
+      "expected_code": "verticesByDfsFinishTime.push(currentVertex);",
+      "actual_code": "verticesByDfsFinishTime.push(currentVertex);",
+      "pass": true
+    }
+  ],
+  "versions": {
+    "python": "Python 3.13.18",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "5381b255df6fd11aa05e759f92a8e7237bde54f5",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "jest_totals": {
+    "numTotalTestSuites": 178,
+    "numTotalTests": 588,
+    "numPassedTests": 585,
+    "numFailedTests": 3
+  },
+  "scc_tests": [
+    {
+      "title": "should detect strongly connected components in simple graph",
+      "status": "failed"
+    },
+    {
+      "title": "should detect strongly connected components in graph",
+      "status": "failed"
+    },
+    {
+      "title": "should not break on edges in opposite directions (issue #873)",
+      "status": "passed"
+    },
+    {
+      "title": "should order isolated vertices by DFS finish time regardless of insertion order",
+      "status": "failed"
+    }
+  ],
+  "phases_ms": {
+    "process_wall_total": 645.5,
+    "node_startup_to_ready": 50.5,
+    "babel_compile_and_require": 238.1,
+    "algorithm_calls_total": 247.3
+  },
+  "fixture": [
+    {
+      "input": "[3, 1, 2]",
+      "expected": {
+        "stack_top_first": [
+          3,
+          2,
+          1
+        ],
+        "finish_order": [
+          1,
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "stack_top_first": [
+          1,
+          2,
+          3
+        ],
+        "finish_order": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "input": "[1, 2, 3]",
+      "expected": {
+        "stack_top_first": [
+          3,
+          2,
+          1
+        ],
+        "finish_order": [
+          1,
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "stack_top_first": [
+          1,
+          2,
+          3
+        ],
+        "finish_order": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "input": "[3, 2, 1]",
+      "expected": {
+        "stack_top_first": [
+          3,
+          2,
+          1
+        ],
+        "finish_order": [
+          1,
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "stack_top_first": [
+          1,
+          2,
+          3
+        ],
+        "finish_order": [
+          3,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "input": "[1]",
+      "expected": {
+        "stack_top_first": [
+          1
+        ],
+        "finish_order": [
+          1
+        ]
+      },
+      "actual": {
+        "stack_top_first": [
+          1
+        ],
+        "finish_order": [
+          1
+        ]
+      }
+    },
+    {
+      "input": "[]",
+      "expected": {
+        "stack_top_first": [],
+        "finish_order": []
+      },
+      "actual": {
+        "stack_top_first": [],
+        "finish_order": []
+      }
+    },
+    {
+      "input": "[2, 2, 1]",
+      "expected": {
+        "error": "Vertex has already been added before"
+      },
+      "actual": {
+        "error": "Vertex has already been added before"
+      }
+    }
+  ],
+  "experiment": [
+    {
+      "family": "edgeless",
+      "n": 500,
+      "edges": 0,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        1.288,
+        1.226,
+        1.299,
+        4.398,
+        1.189
+      ],
+      "median_ms": 1.288,
+      "range_ms": [
+        1.189,
+        4.398
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 251000,
+        "dfs_roots": 500,
+        "neighbor_visits": 0
+      },
+      "ops_actual": {
+        "key_scan_elements": 251000,
+        "dfs_roots": 500,
+        "neighbor_visits": 0
+      }
+    },
+    {
+      "family": "edgeless",
+      "n": 1000,
+      "edges": 0,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        9.752,
+        4.177,
+        4.96,
+        4.213,
+        4.7
+      ],
+      "median_ms": 4.7,
+      "range_ms": [
+        4.177,
+        9.752
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 1002000,
+        "dfs_roots": 1000,
+        "neighbor_visits": 0
+      },
+      "ops_actual": {
+        "key_scan_elements": 1002000,
+        "dfs_roots": 1000,
+        "neighbor_visits": 0
+      }
+    },
+    {
+      "family": "edgeless",
+      "n": 2000,
+      "edges": 0,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        16.701,
+        16.912,
+        17.392,
+        16.836,
+        17.161
+      ],
+      "median_ms": 16.912,
+      "range_ms": [
+        16.701,
+        17.392
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 4004000,
+        "dfs_roots": 2000,
+        "neighbor_visits": 0
+      },
+      "ops_actual": {
+        "key_scan_elements": 4004000,
+        "dfs_roots": 2000,
+        "neighbor_visits": 0
+      }
+    },
+    {
+      "family": "star",
+      "n": 500,
+      "edges": 499,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        1.546,
+        2.632,
+        1.239,
+        2.159,
+        1.938
+      ],
+      "median_ms": 1.938,
+      "range_ms": [
+        1.239,
+        2.632
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 1500,
+        "dfs_roots": 1,
+        "neighbor_visits": 499
+      },
+      "ops_actual": {
+        "key_scan_elements": 251000,
+        "dfs_roots": 500,
+        "neighbor_visits": 499
+      }
+    },
+    {
+      "family": "star",
+      "n": 1000,
+      "edges": 999,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        4.297,
+        5.176,
+        5.041,
+        4.177,
+        5.057
+      ],
+      "median_ms": 5.041,
+      "range_ms": [
+        4.177,
+        5.176
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 3000,
+        "dfs_roots": 1,
+        "neighbor_visits": 999
+      },
+      "ops_actual": {
+        "key_scan_elements": 1002000,
+        "dfs_roots": 1000,
+        "neighbor_visits": 999
+      }
+    },
+    {
+      "family": "star",
+      "n": 2000,
+      "edges": 1999,
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "times_ms": [
+        17.445,
+        18.035,
+        19.057,
+        18.352,
+        18.991
+      ],
+      "median_ms": 18.352,
+      "range_ms": [
+        17.445,
+        19.057
+      ],
+      "correct_all_5": false,
+      "ops_expected": {
+        "key_scan_elements": 6000,
+        "dfs_roots": 1,
+        "neighbor_visits": 1999
+      },
+      "ops_actual": {
+        "key_scan_elements": 4004000,
+        "dfs_roots": 2000,
+        "neighbor_visits": 1999
+      }
+    }
+  ],
+  "result": "FAIL",
+  "failures": [
+    "per-restart O(remaining) scan: root pick at src/algorithms/graph/strongly-connected-components/stronglyConnectedComponents.js:60",
+    "npm test (full suite, --ci)",
+    "new SCC regression ran and passed",
+    "all SCC tests passed",
+    "fixture [3, 1, 2] -> {'stack_top_first': [3, 2, 1], 'finish_order': [1, 2, 3]}",
+    "fixture [1, 2, 3] -> {'stack_top_first': [3, 2, 1], 'finish_order': [1, 2, 3]}",
+    "fixture [3, 2, 1] -> {'stack_top_first': [3, 2, 1], 'finish_order': [1, 2, 3]}",
+    "edgeless n=500: output correct for all 5 seeds",
+    "edgeless n=1000: output correct for all 5 seeds",
+    "edgeless n=2000: output correct for all 5 seeds",
+    "star n=500: output correct for all 5 seeds",
+    "star n=500: ops == {'key_scan_elements': 1500, 'dfs_roots': 1, 'neighbor_visits': 499}",
+    "star n=1000: output correct for all 5 seeds",
+    "star n=1000: ops == {'key_scan_elements': 3000, 'dfs_roots': 1, 'neighbor_visits': 999}",
+    "star n=2000: output correct for all 5 seeds",
+    "star n=2000: ops == {'key_scan_elements': 6000, 'dfs_roots': 1, 'neighbor_visits': 1999}"
+  ]
+}

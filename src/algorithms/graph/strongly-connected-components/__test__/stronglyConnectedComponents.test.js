@@ -126,4 +126,17 @@ describe('stronglyConnectedComponents', () => {
     expect(components[0].map((vertex) => vertex.getKey()).sort()).toEqual(['A', 'B', 'C']);
     expect(components[1].map((vertex) => vertex.getKey())).toEqual(['D']);
   });
+
+  it('should order isolated vertices by DFS finish time regardless of insertion order', () => {
+    // No edges: every vertex is its own DFS root, so the first pass restarts
+    // once per vertex. Roots are taken in ascending integer-key order, so the
+    // finish-time stack pops 3, 2, 1 and the components come out in that order.
+    const graph = new Graph(true);
+    [3, 1, 2].forEach((key) => graph.addVertex(new GraphVertex(key)));
+
+    const components = stronglyConnectedComponents(graph);
+
+    expect(components.map((component) => component.map((vertex) => vertex.getKey())))
+      .toEqual([[3], [2], [1]]);
+  });
 });
