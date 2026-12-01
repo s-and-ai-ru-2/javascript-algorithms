@@ -1,0 +1,11 @@
+{
+  "interface": "string -> boolean",
+  "normalization": "none; exact original characters are compared",
+  "cases": [
+    { "input": "", "expected": true },
+    { "input": "a", "expected": true },
+    { "input": "aba", "expected": true },
+    { "input": "ab", "expected": false },
+    { "input": "abba", "expected": true }
+  ]
+}
