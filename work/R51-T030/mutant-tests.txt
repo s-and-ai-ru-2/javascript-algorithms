@@ -1,0 +1,46 @@
+
+> javascript-algorithms-and-data-structures@0.0.4 test
+> jest --runInBand src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js
+
+(node:11422) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js
+  ● hillCipher › should encrypt passed message using Hill Cipher
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "POH"
+    Received: "WWW"
+
+      40 |
+      41 |   it('should encrypt passed message using Hill Cipher', () => {
+    > 42 |     expect(hillCipherEncrypt('ACT', 'GYBNQKURP')).toBe('POH');
+         |                                                   ^
+      43 |     expect(hillCipherEncrypt('CAT', 'GYBNQKURP')).toBe('FIN');
+      44 |     expect(hillCipherEncrypt('GFG', 'HILLMAGIC')).toBe('SWK');
+      45 |   });
+
+      at Object.toBe (src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js:42:51)
+
+  ● should use every character in a zero-containing key matrix in row-major order
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "CI"
+    Received: "AA"
+
+      54 |   // ABCD produces [[0, 1], [2, 3]].
+      55 |   // Multiplying by [1, 2] gives [2, 8], which maps to CI.
+    > 56 |   expect(hillCipherEncrypt('BC', 'ABCD')).toBe('CI');
+         |                                           ^
+      57 | });
+      58 |
+      59 | it('should reject key lengths that cannot form a square matrix', () => {
+
+      at Object.toBe (src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js:56:43)
+
+Test Suites: 1 failed, 1 total
+Tests:       2 failed, 6 passed, 8 total
+Snapshots:   0 total
+Time:        0.188 s
+Ran all test suites matching src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js.

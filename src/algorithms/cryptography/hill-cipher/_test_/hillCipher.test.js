@@ -44,3 +44,19 @@ describe('hillCipher', () => {
     expect(hillCipherEncrypt('GFG', 'HILLMAGIC')).toBe('SWK');
   });
 });
+
+it('should encrypt a one-character message using a 1x1 key matrix', () => {
+  expect(hillCipherEncrypt('C', 'B')).toBe('C');
+});
+
+it('should use every character in a zero-containing key matrix in row-major order', () => {
+  // ABCD produces [[0, 1], [2, 3]].
+  // Multiplying by [1, 2] gives [2, 8], which maps to CI.
+  expect(hillCipherEncrypt('BC', 'ABCD')).toBe('CI');
+});
+
+it('should reject key lengths that cannot form a square matrix', () => {
+  expect(() => hillCipherEncrypt('ABC', 'ABC')).toThrow(
+    'Invalid key string length. The square root of the key string must be an integer',
+  );
+});

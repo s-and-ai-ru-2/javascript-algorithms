@@ -1,0 +1,13 @@
+
+> javascript-algorithms-and-data-structures@0.0.4 test
+> jest --runInBand src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js
+
+(node:11381) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js
+
+Test Suites: 1 passed, 1 total
+Tests:       8 passed, 8 total
+Snapshots:   0 total
+Time:        0.142 s, estimated 1 s
+Ran all test suites matching src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js.

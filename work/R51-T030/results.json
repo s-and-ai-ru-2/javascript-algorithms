@@ -1,0 +1,49 @@
+{
+  "task": "R51-T030",
+  "source_file": "src/algorithms/cryptography/hill-cipher/hillCipher.js",
+  "test_file": "src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js",
+  "tool_versions": {
+    "node": "v26.13.0",
+    "npm": "11.20.0"
+  },
+  "fixtures": [
+    {
+      "case": "1x1 key matrix",
+      "key": "B",
+      "message": "C",
+      "expected_ciphertext": "C"
+    },
+    {
+      "case": "zero-containing 2x2 key matrix",
+      "key": "ABCD",
+      "message": "BC",
+      "key_matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expected_ciphertext": "CI",
+      "mutant_ciphertext": "AA"
+    },
+    {
+      "case": "unsupported rectangular-like key length",
+      "key": "ABC",
+      "message": "ABC",
+      "expected": "throws square-root length error"
+    }
+  ],
+  "mutation": {
+    "change": "keyStringIndex += 1 -> keyStringIndex += 0",
+    "temporary_copy_only": true,
+    "mutant_failed_as_expected": true
+  },
+  "focused_test_command": "npm test -- --runInBand src/algorithms/cryptography/hill-cipher/_test_/hillCipher.test.js",
+  "full_test_command": "npm test -- --runInBand",
+  "full_suite_test_summary": "590 passed, 590",
+  "all_checks_passed": true
+}
