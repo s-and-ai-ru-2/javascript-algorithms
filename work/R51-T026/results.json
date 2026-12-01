@@ -1,0 +1,51 @@
+{
+  "task": "R51-T026",
+  "target": "src/algorithms/math/pascal-triangle/pascalTriangle.js",
+  "fixture_check": {
+    "command": "node --input-type=module (temporary module containing the committed calculateNextCoefficient/pascalTriangle implementation)",
+    "exit_code": 0,
+    "cases": [
+      {
+        "name": "smallest-valid-input",
+        "input": 0,
+        "expected": [
+          1
+        ],
+        "actual": [
+          1
+        ],
+        "passed": true
+      },
+      {
+        "name": "ordinary-input",
+        "input": 4,
+        "expected": [
+          1,
+          4,
+          6,
+          4,
+          1
+        ],
+        "actual": [
+          1,
+          4,
+          6,
+          4,
+          1
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "tool_versions": {
+    "node": "v22.16.0",
+    "npm": "10.9.2",
+    "python": "Python 3.13.5"
+  },
+  "native_repository_suite": {
+    "command": "npm ci && npm test -- --runInBand",
+    "status": "not_run_in_this_hosted_session",
+    "passed_test_count": null,
+    "reason": "The hosted execution environment could not resolve github.com when attempting to clone the repository, and npm dependencies were therefore not installed. Run python3 work/R51-T026/check.py locally; it records the actual Jest test count and full command output here."
+  }
+}

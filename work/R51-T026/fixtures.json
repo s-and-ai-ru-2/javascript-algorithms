@@ -1,0 +1,37 @@
+{
+  "task": "R51-T026",
+  "target": "src/algorithms/math/pascal-triangle/pascalTriangle.js",
+  "preconditions": [
+    {
+      "statement": "lineNumber is a zero-based row number",
+      "source": "src/algorithms/math/pascal-triangle/pascalTriangle.js",
+      "lines": "2-4"
+    },
+    {
+      "statement": "Pascal row index n is a non-negative integer; therefore the smallest valid input is 0",
+      "source": "src/algorithms/math/pascal-triangle/README.md",
+      "lines": "34-35"
+    }
+  ],
+  "cases": [
+    {
+      "name": "smallest-valid-input",
+      "input": 0,
+      "expected": [
+        1
+      ]
+    },
+    {
+      "name": "ordinary-input",
+      "input": 4,
+      "expected": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ],
+      "independentCalculation": "C(4,0)=1, C(4,1)=4, C(4,2)=6, C(4,3)=4, C(4,4)=1"
+    }
+  ]
+}

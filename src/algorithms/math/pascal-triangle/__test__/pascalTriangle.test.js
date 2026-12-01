@@ -1,6 +1,17 @@
 import pascalTriangle from '../pascalTriangle';
 
 describe('pascalTriangle', () => {
+  it('returns the single coefficient for the smallest valid row', () => {
+    // README.md lines 34-35 define lineNumber as a non-negative integer.
+    // Source JSDoc lines 2-4 documents the zero-based row-number argument.
+    expect(pascalTriangle(0)).toEqual([1]);
+  });
+
+  it('calculates the coefficients for an ordinary row independently', () => {
+    // For row 4: C(4, 0..4) = [1, 4, 6, 4, 1].
+    expect(pascalTriangle(4)).toEqual([1, 4, 6, 4, 1]);
+  });
+
   it('should calculate Pascal Triangle coefficients for specific line number', () => {
     expect(pascalTriangle(0)).toEqual([1]);
     expect(pascalTriangle(1)).toEqual([1, 1]);
