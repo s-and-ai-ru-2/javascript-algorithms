@@ -1,0 +1,31 @@
+PASS precondition 'both inputs are validated before any arithmetic' at src/algorithms/math/euclidean-distance/euclideanDistance.js:16
+PASS precondition 'each input is an array whose first element is an array (so [[]] is valid)' at src/algorithms/math/matrix/Matrix.js:34
+PASS precondition 'inputs have the same number of dimensions' at src/algorithms/math/matrix/Matrix.js:68
+PASS precondition 'inputs have the same size in every dimension' at src/algorithms/math/matrix/Matrix.js:73
+PASS precondition 'every cell of a is paired with the cell of b at the same indices' at src/algorithms/math/euclidean-distance/euclideanDistance.js:21
+PASS precondition 'PROTECTED: each difference is squared before summing' at src/algorithms/math/euclidean-distance/euclideanDistance.js:22
+PASS precondition 'output is a number rounded to 2 decimals' at src/algorithms/math/euclidean-distance/euclideanDistance.js:25
+$ git diff --quiet 85293e3e2b88f4d2ce330d956b139cf628aa1e82 -- src/algorithms/math/euclidean-distance/euclideanDistance.js
+PASS src/algorithms/math/euclidean-distance/euclideanDistance.js is byte-identical to the pinned original
+PASS reference euclid([[]], [[]]) == 0
+PASS reference euclid([[0]], [[2]]) == 2
+PASS reference euclid([[0, 0]], [[3, 4]]) == 5
+PASS smallest distinguishing single-cell difference is 2
+$ npm ci --no-audit --no-fund
+PASS npm ci from package-lock.json
+$ npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-results.json
+PASS npm test (full suite, --ci)
+PASS suite ran a nonzero number of tests
+PASS src/algorithms/math/euclidean-distance/__tests__/euclideanDistanceRegression.test.js: 3 tests ran and passed
+$ npx eslint src/algorithms/math/euclidean-distance/euclideanDistance.js src/algorithms/math/euclidean-distance/__tests__/euclideanDistanceRegression.test.js
+PASS eslint on changed files
+$ npx jest --ci --watchAll=false src/algorithms/math/euclidean-distance/__tests__/ --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-original.json
+PASS mutant differs from the original in exactly one algorithm line (22)
+$ npx jest --ci --watchAll=false --config {"rootDir": "/home/claude/javascript-algorithms", "testRegex": "(/__tests__/.*|(\\.|/)(test|spec))\\.jsx?$", "moduleNameMapper": {"^\\.\\./euclideanDistance$": "/home/claude/javascript-algorithms/work/R51-T050/mutant/euclideanDistance.js"}} src/algorithms/math/euclidean-distance/__tests__/ --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-mutant.json
+PASS original passes 'should square each coordinate difference before summing'
+PASS mutant fails 'should square each coordinate difference before summing'
+PASS mutant failure is semantic: expected 2, received 1.41
+$ git diff --quiet 85293e3e2b88f4d2ce330d956b139cf628aa1e82 -- src/algorithms/math/euclidean-distance/euclideanDistance.js
+PASS source still identical to pinned original after the mutant run
+
+PASS: 0 failure(s). Details in /home/claude/javascript-algorithms/work/R51-T050/results.json

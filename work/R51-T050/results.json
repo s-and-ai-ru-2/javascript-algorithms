@@ -1,0 +1,254 @@
+{
+  "commands": [
+    {
+      "cmd": "git diff --quiet 85293e3e2b88f4d2ce330d956b139cf628aa1e82 -- src/algorithms/math/euclidean-distance/euclideanDistance.js",
+      "exit": 0
+    },
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-results.json",
+      "exit": 0
+    },
+    {
+      "cmd": "npx eslint src/algorithms/math/euclidean-distance/euclideanDistance.js src/algorithms/math/euclidean-distance/__tests__/euclideanDistanceRegression.test.js",
+      "exit": 0
+    },
+    {
+      "cmd": "npx jest --ci --watchAll=false src/algorithms/math/euclidean-distance/__tests__/ --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-original.json",
+      "exit": 0
+    },
+    {
+      "cmd": "npx jest --ci --watchAll=false --config {\"rootDir\": \"/home/claude/javascript-algorithms\", \"testRegex\": \"(/__tests__/.*|(\\\\.|/)(test|spec))\\\\.jsx?$\", \"moduleNameMapper\": {\"^\\\\.\\\\./euclideanDistance$\": \"/home/claude/javascript-algorithms/work/R51-T050/mutant/euclideanDistance.js\"}} src/algorithms/math/euclidean-distance/__tests__/ --json --outputFile=/home/claude/javascript-algorithms/work/R51-T050/jest-mutant.json",
+      "exit": 1
+    },
+    {
+      "cmd": "git diff --quiet 85293e3e2b88f4d2ce330d956b139cf628aa1e82 -- src/algorithms/math/euclidean-distance/euclideanDistance.js",
+      "exit": 0
+    }
+  ],
+  "preconditions": [
+    {
+      "precondition": "both inputs are validated before any arithmetic",
+      "line": "src/algorithms/math/euclidean-distance/euclideanDistance.js:16",
+      "expected_code": "mtrx.validateSameShape(a, b);",
+      "actual_code": "mtrx.validateSameShape(a, b);",
+      "pass": true
+    },
+    {
+      "precondition": "each input is an array whose first element is an array (so [[]] is valid)",
+      "line": "src/algorithms/math/matrix/Matrix.js:34",
+      "expected_code": "|| !Array.isArray(m[0])",
+      "actual_code": "|| !Array.isArray(m[0])",
+      "pass": true
+    },
+    {
+      "precondition": "inputs have the same number of dimensions",
+      "line": "src/algorithms/math/matrix/Matrix.js:68",
+      "expected_code": "if (aShape.length !== bShape.length) {",
+      "actual_code": "if (aShape.length !== bShape.length) {",
+      "pass": true
+    },
+    {
+      "precondition": "inputs have the same size in every dimension",
+      "line": "src/algorithms/math/matrix/Matrix.js:73",
+      "expected_code": "if (aShape.pop() !== bShape.pop()) {",
+      "actual_code": "if (aShape.pop() !== bShape.pop()) {",
+      "pass": true
+    },
+    {
+      "precondition": "every cell of a is paired with the cell of b at the same indices",
+      "line": "src/algorithms/math/euclidean-distance/euclideanDistance.js:21",
+      "expected_code": "const bCellValue = mtrx.getCellAtIndex(b, indices);",
+      "actual_code": "const bCellValue = mtrx.getCellAtIndex(b, indices);",
+      "pass": true
+    },
+    {
+      "precondition": "PROTECTED: each difference is squared before summing",
+      "line": "src/algorithms/math/euclidean-distance/euclideanDistance.js:22",
+      "expected_code": "squaresTotal += (aCellValue - bCellValue) ** 2;",
+      "actual_code": "squaresTotal += (aCellValue - bCellValue) ** 2;",
+      "pass": true
+    },
+    {
+      "precondition": "output is a number rounded to 2 decimals",
+      "line": "src/algorithms/math/euclidean-distance/euclideanDistance.js:25",
+      "expected_code": "return Number(Math.sqrt(squaresTotal).toFixed(2));",
+      "actual_code": "return Number(Math.sqrt(squaresTotal).toFixed(2));",
+      "pass": true
+    }
+  ],
+  "versions": {
+    "python": "Python 3.13.18",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "40f2d1d178892515ffc3235aaf1c1c25fa43e7a7"
+  },
+  "fixture": [
+    {
+      "case": "smallest valid",
+      "a": [
+        []
+      ],
+      "b": [
+        []
+      ],
+      "expected": 0,
+      "python_reference": 0.0,
+      "manhattan_mutant_math": 0.0
+    },
+    {
+      "case": "one cell, reduced distinguishing input",
+      "a": [
+        [
+          0
+        ]
+      ],
+      "b": [
+        [
+          2
+        ]
+      ],
+      "expected": 2,
+      "python_reference": 2.0,
+      "manhattan_mutant_math": 1.41
+    },
+    {
+      "case": "ordinary 3-4-5",
+      "a": [
+        [
+          0,
+          0
+        ]
+      ],
+      "b": [
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": 5,
+      "python_reference": 5.0,
+      "manhattan_mutant_math": 2.65
+    }
+  ],
+  "reduction": [
+    {
+      "d": 0,
+      "original": 0.0,
+      "mutant": 0.0
+    },
+    {
+      "d": 1,
+      "original": 1.0,
+      "mutant": 1.0
+    },
+    {
+      "d": 2,
+      "original": 2.0,
+      "mutant": 1.41
+    },
+    {
+      "d": 3,
+      "original": 3.0,
+      "mutant": 1.73
+    }
+  ],
+  "jest_totals": {
+    "numTotalTestSuites": 179,
+    "numTotalTests": 590,
+    "numPassedTests": 590,
+    "numFailedTests": 0
+  },
+  "new_tests": [
+    {
+      "title": "should return 0 for the smallest valid input (one empty row each)",
+      "status": "passed"
+    },
+    {
+      "title": "should square each coordinate difference before summing",
+      "status": "passed"
+    },
+    {
+      "title": "should return a number and leave fresh equivalent inputs unchanged",
+      "status": "passed"
+    }
+  ],
+  "mutant": {
+    "file": "work/R51-T050/mutant/euclideanDistance.js",
+    "changed_lines": [
+      {
+        "line": 5,
+        "original": "import * as mtrx from '../matrix/Matrix';",
+        "mutant": "import * as mtrx from '/home/claude/javascript-algorithms/src/algorithms/math/matrix/Matrix';"
+      },
+      {
+        "line": 22,
+        "original": "squaresTotal += (aCellValue - bCellValue) ** 2;",
+        "mutant": "squaresTotal += Math.abs(aCellValue - bCellValue);"
+      }
+    ]
+  },
+  "original_run": {
+    "exit": 0,
+    "tests": {
+      "should calculate euclidean distance between vectors": {
+        "status": "passed",
+        "message": ""
+      },
+      "should throw an error in case if two matrices are of different shapes": {
+        "status": "passed",
+        "message": ""
+      },
+      "should return 0 for the smallest valid input (one empty row each)": {
+        "status": "passed",
+        "message": ""
+      },
+      "should square each coordinate difference before summing": {
+        "status": "passed",
+        "message": ""
+      },
+      "should return a number and leave fresh equivalent inputs unchanged": {
+        "status": "passed",
+        "message": ""
+      }
+    }
+  },
+  "mutant_run": {
+    "exit": 1,
+    "tests": {
+      "should return 0 for the smallest valid input (one empty row each)": {
+        "status": "passed",
+        "message": ""
+      },
+      "should square each coordinate difference before summing": {
+        "status": "failed",
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 2\nReceived: 1.41\n    at Object.toBe (/home/claude/javascript-algorithms/src/algorithms/math/euclidean-distance/__tests__/euclideanDistanceRegression.test.js:16:45)\n    at Promise.finally.completed (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/home/claude/javascript-algorithms/node_modules/jest-circus"
+      },
+      "should return a number and leave fresh equivalent inputs unchanged": {
+        "status": "failed",
+        "message": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 5\nReceived: 2.65\n    at Object.toBe (/home/claude/javascript-algorithms/src/algorithms/math/euclidean-distance/__tests__/euclideanDistanceRegression.test.js:29:19)\n    at Promise.finally.completed (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/home/claude/javascript-algorithms/node_modules/jest-circus"
+      },
+      "should calculate euclidean distance between vectors": {
+        "status": "failed",
+        "message": "Error: expect(received).toEqual(expected) // deep equality\n\nExpected: 5.39\nReceived: 2.65\n    at Object.toEqual (/home/claude/javascript-algorithms/src/algorithms/math/euclidean-distance/__tests__/euclideanDistance.test.js:7:51)\n    at Promise.finally.completed (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1557:28)\n    at new Promise (<anonymous>)\n    at callAsyncCircusFn (/home/claude/javascript-algorithms/node_modules/jest-circus/build/jestAdapterInit.js:1497:10)\n    at _callCircusTest (/home/claude/javascript-algorithms/node_modules/jest-circus/build/"
+      },
+      "should throw an error in case if two matrices are of different shapes": {
+        "status": "passed",
+        "message": ""
+      }
+    }
+  },
+  "other_tests_vs_mutant": {
+    "should return 0 for the smallest valid input (one empty row each)": "passed",
+    "should return a number and leave fresh equivalent inputs unchanged": "failed",
+    "should calculate euclidean distance between vectors": "failed",
+    "should throw an error in case if two matrices are of different shapes": "passed"
+  },
+  "result": "PASS",
+  "failures": []
+}
