@@ -1,0 +1,222 @@
+{
+  "commands": [
+    {
+      "cmd": "npm ci --no-audit --no-fund",
+      "exit": 0
+    },
+    {
+      "cmd": "npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T047/jest-results.json",
+      "exit": 0
+    },
+    {
+      "cmd": "npx eslint src/data-structures/bloom-filter/BloomFilter.js src/data-structures/bloom-filter/__test__/BloomFilterWorkedExample.test.js src/data-structures/bloom-filter/__test__/BloomFilterDocExample.test.js",
+      "exit": 0
+    }
+  ],
+  "preconditions": [
+    {
+      "precondition": "size is a number (constructor parameter)",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:32",
+      "pinned_line": 3,
+      "expected_code": "@param {number} size",
+      "actual_code": "* @param {number} size - the size of the storage.",
+      "pass": true
+    },
+    {
+      "precondition": "storage has exactly `size` cells, indices 0..size-1",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:82",
+      "pinned_line": 53,
+      "expected_code": "storageCellIndex < size",
+      "actual_code": "for (let storageCellIndex = 0; storageCellIndex < size; storageCellIndex += 1) {",
+      "pass": true
+    },
+    {
+      "precondition": "every cell starts false",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:83",
+      "pinned_line": 54,
+      "expected_code": "storage.push(false);",
+      "actual_code": "storage.push(false);",
+      "pass": true
+    },
+    {
+      "precondition": "hash indices are reduced into [0, size), so size >= 1",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:112",
+      "pinned_line": 83,
+      "expected_code": "return hash % this.size;",
+      "actual_code": "return hash % this.size;",
+      "pass": true
+    },
+    {
+      "precondition": "item is a string (insert parameter)",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:42",
+      "pinned_line": 13,
+      "expected_code": "@param {string} item",
+      "actual_code": "* @param {string} item",
+      "pass": true
+    },
+    {
+      "precondition": "item must support charCodeAt, i.e. a string",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:106",
+      "pinned_line": 77,
+      "expected_code": "item.charCodeAt(charIndex)",
+      "actual_code": "const char = item.charCodeAt(charIndex);",
+      "pass": true
+    },
+    {
+      "precondition": "insert only ever sets a cell to true (one-way transition)",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:91",
+      "pinned_line": 62,
+      "expected_code": "storage[index] = true;",
+      "actual_code": "storage[index] = true;",
+      "pass": true
+    },
+    {
+      "precondition": "mayContain returns false at the first false cell",
+      "line": "src/data-structures/bloom-filter/BloomFilter.js:59",
+      "pinned_line": 30,
+      "expected_code": "if (!this.storage.getValue(hashValues[hashIndex]))",
+      "actual_code": "if (!this.storage.getValue(hashValues[hashIndex])) {",
+      "pass": true
+    }
+  ],
+  "trace": {
+    "ordinary": {
+      "expected": {
+        "size": 100,
+        "item": "abc",
+        "hashes": [
+          66,
+          63,
+          54
+        ],
+        "true_cells_before": [],
+        "may_before": false,
+        "true_cells_after": [
+          54,
+          63,
+          66
+        ],
+        "may_after": true,
+        "probe": "abd",
+        "probe_hashes": [
+          67,
+          64,
+          55
+        ],
+        "probe_may": false
+      },
+      "actual": {
+        "size": 100,
+        "item": "abc",
+        "hashes": [
+          66,
+          63,
+          54
+        ],
+        "true_cells_before": [],
+        "may_before": false,
+        "true_cells_after": [
+          54,
+          63,
+          66
+        ],
+        "may_after": true,
+        "probe": "abd",
+        "probe_hashes": [
+          67,
+          64,
+          55
+        ],
+        "probe_may": false
+      }
+    },
+    "smallest": {
+      "expected": {
+        "size": 1,
+        "item": "",
+        "hashes": [
+          0,
+          0,
+          0
+        ],
+        "true_cells_before": [],
+        "may_before": false,
+        "true_cells_after": [
+          0
+        ],
+        "may_after": true,
+        "probe": "Tony Stark",
+        "probe_hashes": [
+          0,
+          0,
+          0
+        ],
+        "probe_may": true
+      },
+      "actual": {
+        "size": 1,
+        "item": "",
+        "hashes": [
+          0,
+          0,
+          0
+        ],
+        "true_cells_before": [],
+        "may_before": false,
+        "true_cells_after": [
+          0
+        ],
+        "may_after": true,
+        "probe": "Tony Stark",
+        "probe_hashes": [
+          0,
+          0,
+          0
+        ],
+        "probe_may": true
+      }
+    }
+  },
+  "versions": {
+    "python": "Python 3.13.18",
+    "node": "v22.23.5",
+    "npm": "10.9.9",
+    "jest": "30.1.3",
+    "eslint": "v8.57.1",
+    "git_head": "18592401477cbd675ae8421cc0fafbb58b38157c"
+  },
+  "jest_totals": {
+    "numTotalTestSuites": 180,
+    "numTotalTests": 592,
+    "numPassedTests": 592,
+    "numFailedTests": 0
+  },
+  "new_tests": {
+    "src/data-structures/bloom-filter/__test__/BloomFilterWorkedExample.test.js": [
+      {
+        "title": "ordinary input: size 100, insert \"abc\"",
+        "status": "passed"
+      },
+      {
+        "title": "smallest valid input: size 1, insert the empty string",
+        "status": "passed"
+      }
+    ],
+    "src/data-structures/bloom-filter/__test__/BloomFilterDocExample.test.js": [
+      {
+        "title": "should contain the two documented examples",
+        "status": "passed"
+      },
+      {
+        "title": "ordinary example: every displayed output matches",
+        "status": "passed"
+      },
+      {
+        "title": "smallest example: every displayed output matches",
+        "status": "passed"
+      }
+    ]
+  },
+  "result": "PASS",
+  "failures": []
+}

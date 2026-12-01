@@ -1,3 +1,32 @@
+/**
+ * A Bloom filter is `size` boolean cells plus three hash functions. Each
+ * hash maps a string to a cell index in `[0, size)`.
+ *
+ * The decisive state change is one-way: `insert` only flips the item's cells
+ * from `false` to `true`, and `mayContain` returns `false` at the first of the
+ * item's cells that is still `false`. So `false` is certain, while `true`
+ * only means "maybe", because other items can set the same cells.
+ *
+ * @example
+ * // Ordinary input: default size 100, one inserted string.
+ * const filter = new BloomFilter();
+ * filter.getHashValues('abc'); // => [66, 63, 54]
+ * filter.mayContain('abc'); // => false
+ * filter.insert('abc'); // cells 66, 63 and 54 flip from false to true
+ * filter.mayContain('abc'); // => true
+ * filter.getHashValues('abd'); // => [67, 64, 55]
+ * filter.mayContain('abd'); // => false (cell 67 is still false)
+ *
+ * @example
+ * // Smallest valid input: size 1 and the empty string.
+ * // Every index is taken modulo 1, so every item maps to cell 0.
+ * const tiny = new BloomFilter(1);
+ * tiny.getHashValues(''); // => [0, 0, 0]
+ * tiny.mayContain(''); // => false
+ * tiny.insert(''); // cell 0 flips from false to true
+ * tiny.mayContain(''); // => true
+ * tiny.mayContain('Tony Stark'); // => true (false positive: never inserted)
+ */
 export default class BloomFilter {
   /**
    * @param {number} size - the size of the storage.

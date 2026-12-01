@@ -1,0 +1,39 @@
+PASS precondition 'size is a number (constructor parameter)' at src/data-structures/bloom-filter/BloomFilter.js:32
+PASS precondition 'storage has exactly `size` cells, indices 0..size-1' at src/data-structures/bloom-filter/BloomFilter.js:82
+PASS precondition 'every cell starts false' at src/data-structures/bloom-filter/BloomFilter.js:83
+PASS precondition 'hash indices are reduced into [0, size), so size >= 1' at src/data-structures/bloom-filter/BloomFilter.js:112
+PASS precondition 'item is a string (insert parameter)' at src/data-structures/bloom-filter/BloomFilter.js:42
+PASS precondition 'item must support charCodeAt, i.e. a string' at src/data-structures/bloom-filter/BloomFilter.js:106
+PASS precondition 'insert only ever sets a cell to true (one-way transition)' at src/data-structures/bloom-filter/BloomFilter.js:91
+PASS precondition 'mayContain returns false at the first false cell' at src/data-structures/bloom-filter/BloomFilter.js:59
+$ npm ci --no-audit --no-fund
+PASS npm ci from package-lock.json
+$ npm test -- --ci --watchAll=false --json --outputFile=/home/claude/javascript-algorithms/work/R51-T047/jest-results.json
+PASS npm test (full suite, --ci)
+PASS suite ran a nonzero number of tests
+PASS src/data-structures/bloom-filter/__test__/BloomFilterWorkedExample.test.js: 2 tests ran and passed
+PASS src/data-structures/bloom-filter/__test__/BloomFilterDocExample.test.js: 3 tests ran and passed
+$ npx eslint src/data-structures/bloom-filter/BloomFilter.js src/data-structures/bloom-filter/__test__/BloomFilterWorkedExample.test.js src/data-structures/bloom-filter/__test__/BloomFilterDocExample.test.js
+PASS eslint on changed files
+PASS ordinary: size == 100
+PASS ordinary: item == 'abc'
+PASS ordinary: hashes == [66, 63, 54]
+PASS ordinary: true_cells_before == []
+PASS ordinary: may_before == False
+PASS ordinary: true_cells_after == [54, 63, 66]
+PASS ordinary: may_after == True
+PASS ordinary: probe == 'abd'
+PASS ordinary: probe_hashes == [67, 64, 55]
+PASS ordinary: probe_may == False
+PASS smallest: size == 1
+PASS smallest: item == ''
+PASS smallest: hashes == [0, 0, 0]
+PASS smallest: true_cells_before == []
+PASS smallest: may_before == False
+PASS smallest: true_cells_after == [0]
+PASS smallest: may_after == True
+PASS smallest: probe == 'Tony Stark'
+PASS smallest: probe_hashes == [0, 0, 0]
+PASS smallest: probe_may == True
+
+PASS: 0 failure(s). Details in /home/claude/javascript-algorithms/work/R51-T047/results.json
