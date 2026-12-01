@@ -1,0 +1,41 @@
+{
+  "input_size_definition": "n is the number of vertices in a complete undirected graph.",
+  "correctness_fixtures": [
+    {
+      "input": {
+        "vertices": ["A", "B"],
+        "edges": "every unordered pair of distinct vertices, weight 1"
+      },
+      "expected_cycles": [
+        ["A", "B"]
+      ]
+    },
+    {
+      "input": {
+        "vertices": ["A", "B", "C", "D"],
+        "edges": "every unordered pair of distinct vertices, weight 1"
+      },
+      "expected_cycles": [
+        ["A", "B", "C", "D"],
+        ["A", "B", "D", "C"],
+        ["A", "C", "B", "D"],
+        ["A", "C", "D", "B"],
+        ["A", "D", "B", "C"],
+        ["A", "D", "C", "B"]
+      ]
+    }
+  ],
+  "benchmark": {
+    "sizes": [2, 4, 6],
+    "seeds": [11, 29, 47, 83, 101],
+    "repetitions_per_size": 5,
+    "graph": "complete undirected graph with unit-weight edges",
+    "counted_operation": "predicate evaluations made by cycle.find inside isSafe",
+    "expected_count_formula": "sum over k=1..n-1 of P(n-1,k-1) * (k*(k-1)/2 + k*(n-k))",
+    "expected_predicate_evaluations": {
+      "2": 1,
+      "4": 54,
+      "6": 2930
+    }
+  }
+}

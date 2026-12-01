@@ -1,0 +1,20 @@
+
+> javascript-algorithms-and-data-structures@0.0.4 test
+> jest --runInBand src/algorithms/graph/hamiltonian-cycle/__test__/hamiltonianCycleScaling.test.js
+
+(node:10309) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS src/algorithms/graph/hamiltonian-cycle/__test__/hamiltonianCycleScaling.test.js
+  ● Console
+
+    console.log
+      R51_T029_BENCHMARK=[{"vertex_count":2,"seeds":[11,29,47,83,101],"repetitions":5,"operation_counts":[1,1,1,1,1],"median":1,"min":1,"max":1},{"vertex_count":4,"seeds":[11,29,47,83,101],"repetitions":5,"operation_counts":[54,54,54,54,54],"median":54,"min":54,"max":54},{"vertex_count":6,"seeds":[11,29,47,83,101],"repetitions":5,"operation_counts":[2930,2930,2930,2930,2930],"median":2930,"min":2930,"max":2930}]
+
+      at Object.log (src/algorithms/graph/hamiltonian-cycle/__test__/hamiltonianCycleScaling.test.js:191:13)
+
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        0.158 s, estimated 1 s
+Ran all test suites matching src/algorithms/graph/hamiltonian-cycle/__test__/hamiltonianCycleScaling.test.js.
